@@ -2,7 +2,18 @@
   "permissions": {
     "allow": [
       "Bash(supabase db:*)",
-      "Bash(supabase functions:*)"
+      "Bash(supabase functions:*)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(xargs grep *)",
+      "Bash(xargs -I {} bash -c 'echo \"=== {} ===\" && head -15 {}')",
+      "Bash(npx tsc *)",
+      "Bash(npm install *)",
+      "mcp__claude_ai_Supabase__list_projects",
+      "mcp__claude_ai_Supabase__execute_sql",
+      "Bash(Get-ChildItem -Recurse -Force)",
+      "Bash(Select-Object FullName)",
+      "Bash(git push *)"
     ]
   }
 }

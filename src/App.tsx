@@ -7,6 +7,8 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/auth/Login";
 import SignUp from "./pages/auth/SignUp";
+import ForgotPassword from "./pages/auth/ForgotPassword";
+import UpdatePassword from "./pages/auth/UpdatePassword";
 import DemoSignUp from "./pages/auth/DemoSignUp";
 import CompleteProfile from "./pages/auth/CompleteProfile";
 import Profile from "./pages/Profile";
@@ -38,6 +40,8 @@ const App = () => (
             />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<SignUp />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/update-password" element={<UpdatePassword />} />
             <Route path="/demo" element={<Demo />} />
             <Route path="/demo/signup" element={<DemoSignUp />} />
             <Route

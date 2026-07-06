@@ -60,7 +60,12 @@ export default function Login() {
                             <Input name="email" type="email" required value={formData.email} onChange={handleChange} />
                         </div>
                         <div className="space-y-2">
-                            <Label>Password</Label>
+                            <div className="flex items-center justify-between">
+                                <Label>Password</Label>
+                                <Link to="/forgot-password" className="text-sm text-primary font-medium hover:underline">
+                                    Forgot password?
+                                </Link>
+                            </div>
                             <PasswordInput name="password" required value={formData.password} onChange={handleChange} />
                         </div>
                         <Button type="submit" className="w-full" disabled={loading}>
