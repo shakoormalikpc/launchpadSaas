@@ -5,13 +5,19 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import launchpadLogo from "@/assets/launchpad-logo.png";
 
+/** Which audience the sign-in card is currently framed for. Cosmetic only —
+ * sign-in itself is unified; role-based routing happens in ProtectedRoute. */
+type AuthAudience = "student" | "org";
+
 export default function Login() {
     const navigate = useNavigate();
     const [loading, setLoading] = useState(false);
+    const [audience, setAudience] = useState<AuthAudience>("student");
     const [formData, setFormData] = useState({ email: "", password: "" });
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -53,7 +59,20 @@ export default function Login() {
 
             <div className="flex items-center justify-center py-12 px-4 sm:px-8">
                 <div className="mx-auto grid w-full max-w-sm gap-6">
-                    <h1 className="text-3xl font-semibold tracking-tight">Sign In</h1>
+                    <div className="grid gap-4">
+                        <h1 className="text-3xl font-semibold tracking-tight">Sign In</h1>
+                        <Tabs value={audience} onValueChange={(v) => setAudience(v as AuthAudience)}>
+                            <TabsList className="grid w-full grid-cols-2 h-11">
+                                <TabsTrigger value="student">Student Login</TabsTrigger>
+                                <TabsTrigger value="org">Organization / Staff</TabsTrigger>
+                            </TabsList>
+                        </Tabs>
+                        <p className="text-sm text-muted-foreground">
+                            {audience === "student"
+                                ? "Sign in with the account you created from your invite link to access your lessons."
+                                : "Sign in to manage your organization, seats, and students."}
+                        </p>
+                    </div>
                     <form onSubmit={handleLogin} className="space-y-4">
                         <div className="space-y-2">
                             <Label>Email</Label>
@@ -73,9 +92,15 @@ export default function Login() {
                             Sign In
                         </Button>
                     </form>
-                    <p className="text-center text-sm text-muted-foreground">
-                        Don't have an organization account? <Link to="/signup" className="text-primary font-semibold hover:underline">Register Org</Link>
-                    </p>
+                    {audience === "student" ? (
+                        <p className="text-center text-sm text-muted-foreground">
+                            No account yet? Use the invite link from your organization to register.
+                        </p>
+                    ) : (
+                        <p className="text-center text-sm text-muted-foreground">
+                            Don't have an organization account? <Link to="/signup" className="text-primary font-semibold hover:underline">Register Org</Link>
+                        </p>
+                    )}
                 </div>
             </div>
         </div>

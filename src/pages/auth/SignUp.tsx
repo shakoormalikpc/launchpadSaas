@@ -5,9 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { Loader2, LinkIcon } from "lucide-react";
 import launchpadLogo from "@/assets/launchpad-logo.png";
+
+/** Which registration path the card is showing. */
+type SignUpRole = "student" | "org";
 
 export default function SignUp() {
     const navigate = useNavigate();
@@ -18,8 +22,12 @@ export default function SignUp() {
     // Per-bundle magic-link signup takes precedence over the legacy email invite.
     const isCodeSignup = inviteCode !== "";
     const isStudentSignup = !isCodeSignup && inviteEmail !== "";
+    const isInvitedStudent = isCodeSignup || isStudentSignup;
 
     const [loading, setLoading] = useState(false);
+    // Arriving via an invite link means the student path; otherwise default to
+    // the organization/staff registration form.
+    const [role, setRole] = useState<SignUpRole>(isInvitedStudent ? "student" : "org");
 
     // Org admin fields
     const [adminForm, setAdminForm] = useState({
@@ -375,7 +383,7 @@ export default function SignUp() {
                     <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" />
                     <div className="relative z-10 flex flex-col items-center text-white">
                         <img src={launchpadLogo} alt="Logo" className="h-24 w-auto mb-8" />
-                        {(isStudentSignup || isCodeSignup) ? (
+                        {role === "student" ? (
                             <>
                                 <h2 className="text-4xl font-bold mb-4">You're Invited!</h2>
                                 <p className="text-slate-400 max-w-md text-lg">Create your student account to access your financial literacy courses.</p>
@@ -392,7 +400,15 @@ export default function SignUp() {
 
             <div className="flex items-center justify-center py-12 px-6 bg-background">
                 <div className="mx-auto grid w-full max-w-[400px] gap-8">
-                    {isCodeSignup ? (
+                    <Tabs value={role} onValueChange={(v) => setRole(v as SignUpRole)}>
+                        <TabsList className="grid w-full grid-cols-2 h-11">
+                            <TabsTrigger value="student">Student</TabsTrigger>
+                            <TabsTrigger value="org">Organization / Staff</TabsTrigger>
+                        </TabsList>
+                    </Tabs>
+
+                    {role === "student" ? (
+                        isCodeSignup ? (
                         <>
                             <div className="text-center lg:text-left">
                                 <h1 className="text-3xl font-bold">Create Student Account</h1>
@@ -519,6 +535,20 @@ export default function SignUp() {
                             </form>
                         </>
                     ) : (
+                        <div className="rounded-xl border border-border bg-muted/40 p-6 text-center space-y-3">
+                            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 border border-primary/20 text-primary">
+                                <LinkIcon className="h-5 w-5" />
+                            </div>
+                            <h2 className="text-lg font-semibold">Students join by invite</h2>
+                            <p className="text-sm text-muted-foreground">
+                                Ask your teacher or organization admin for your personal invite link.
+                                Opening it will bring you right back here with your registration ready to go.
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                                Already registered? <Link to="/login" className="text-primary font-semibold hover:underline">Sign in instead</Link>.
+                            </p>
+                        </div>
+                    ) ) : (
                         <>
                             <div className="text-center lg:text-left">
                                 <h1 className="text-3xl font-bold">Create Organization</h1>
