@@ -30,6 +30,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TeachersSection } from "@/components/admin/TeachersSection";
 import { AnalyticsSection } from "@/components/admin/analytics/AnalyticsSection";
 import type { StudentOption } from "@/components/admin/analytics/AnalyticsControls";
 import {
@@ -89,6 +90,7 @@ interface LicenseRow {
   is_active: boolean;
   user_id: string | null;
   bundle_id: string | null;
+  teacher_id: string | null;
   expires_at: string | null;
   subscription_type: string | null;
 }
@@ -151,6 +153,9 @@ export default function AdminDashboard() {
 
   // Bundle name map for Participant Directory (bundle_id -> bundle name)
   const [bundleNames, setBundleNames] = useState<Record<string, string>>({});
+
+  // Teacher email map for Participant Directory (teacher_id -> teacher email)
+  const [teacherNames, setTeacherNames] = useState<Record<string, string>>({});
 
   // Per-bundle seat summary (from RPC get_bundle_seat_summary)
   const [bundleSummary, setBundleSummary] = useState<BundleSeatSummary[]>([]);
@@ -262,12 +267,33 @@ export default function AdminDashboard() {
   };
 
   /**
+   * Fetches the org's teachers and populates the teacherNames map so the
+   * Participant Directory can show who invited each student.
+   * @param id - The organization's UUID.
+   * @returns Promise<void>
+   */
+  const fetchTeacherNames = async (id: string): Promise<void> => {
+    const { data } = await supabase
+      .from("teachers")
+      .select("id, teacher_email")
+      .eq("org_id", id);
+
+    if (data) {
+      const map: Record<string, string> = {};
+      (data as { id: string; teacher_email: string }[]).forEach((t) => {
+        map[t.id] = t.teacher_email;
+      });
+      setTeacherNames(map);
+    }
+  };
+
+  /**
    * Calls the get_bundle_seat_summary RPC to get per-bundle seat availability for the org.
    * @param id - The organization's UUID.
    * @returns Promise<void>
    */
   const fetchBundleSummary = async (id: string): Promise<void> => {
-    const { data, error } = await (supabase as any).rpc("get_bundle_seat_summary", {
+    const { data, error } = await supabase.rpc("get_bundle_seat_summary", {
       org_id_param: id,
     });
 
@@ -285,7 +311,7 @@ export default function AdminDashboard() {
    * @returns Promise<void>
    */
   const fetchStudentProgress = async (id: string): Promise<void> => {
-    const { data, error } = await (supabase as any).rpc("get_student_progress_summary", {
+    const { data, error } = await supabase.rpc("get_student_progress_summary", {
       org_id_param: id,
     });
 
@@ -306,7 +332,7 @@ export default function AdminDashboard() {
       try {
         const { data: licenses, error: licensesError } = await supabase
           .from("licenses")
-          .select("id, student_email, course_type, is_active, user_id, bundle_id, expires_at, subscription_type")
+          .select("id, student_email, course_type, is_active, user_id, bundle_id, teacher_id, expires_at, subscription_type")
           .eq("org_id", orgId);
 
         if (licensesError) {
@@ -316,6 +342,7 @@ export default function AdminDashboard() {
         const rows = (licenses as LicenseRow[]) || [];
         setStudents(rows);
         await fetchBundleNamesForLicenses(rows);
+        await fetchTeacherNames(orgId);
         await fetchBundleSummary(orgId);
         await fetchStudentProgress(orgId);
       } catch {
@@ -360,7 +387,7 @@ export default function AdminDashboard() {
 
       const { data: licenses, error: licensesError } = await supabase
         .from("licenses")
-        .select("id, student_email, course_type, is_active, user_id, bundle_id, expires_at, subscription_type")
+        .select("id, student_email, course_type, is_active, user_id, bundle_id, teacher_id, expires_at, subscription_type")
         .eq("org_id", orgId);
 
       if (licensesError) {
@@ -370,6 +397,7 @@ export default function AdminDashboard() {
       const rows = (licenses as LicenseRow[]) || [];
       setStudents(rows);
       await fetchBundleNamesForLicenses(rows);
+      await fetchTeacherNames(orgId);
       await fetchBundleSummary(orgId);
       await fetchStudentProgress(orgId);
     } catch {
@@ -472,7 +500,7 @@ export default function AdminDashboard() {
 
     setInvitingLinkBundleId(bundleId);
     try {
-      const { data: code, error } = await (supabase as any).rpc(
+      const { data: code, error } = await supabase.rpc(
         "get_or_create_bundle_invite_code",
         { org_id_param: orgId, bundle_id_param: bundleId }
       );
@@ -889,6 +917,7 @@ export default function AdminDashboard() {
       <Tabs defaultValue="overview" className="space-y-8">
         <TabsList>
           <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="teachers">Teachers</TabsTrigger>
           <TabsTrigger value="analytics">Reports &amp; Analytics</TabsTrigger>
         </TabsList>
 
@@ -1704,6 +1733,7 @@ export default function AdminDashboard() {
                   <th className="py-3 pl-6 pr-4 font-semibold">Student</th>
                   <th className="py-3 px-4 font-semibold">Course</th>
                   <th className="py-3 px-4 font-semibold">Bundle</th>
+                  <th className="py-3 px-4 font-semibold">Invited By</th>
                   <th className="py-3 px-4 font-semibold">Expires</th>
                   <th className="py-3 px-4 font-semibold text-right">Status</th>
                   <th className="py-3 pl-4 pr-6 font-semibold text-right">Actions</th>
@@ -1747,6 +1777,17 @@ export default function AdminDashboard() {
                           </span>
                         ) : (
                           <span className="text-xs text-muted-foreground/40">—</span>
+                        )}
+                      </td>
+                      <td className="py-3.5 px-4">
+                        {s.teacher_id && teacherNames[s.teacher_id] ? (
+                          <span className="text-sm text-muted-foreground truncate max-w-[160px] inline-block align-middle" title={teacherNames[s.teacher_id]}>
+                            {teacherNames[s.teacher_id]}
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-muted text-muted-foreground tracking-wide">
+                            Admin
+                          </span>
                         )}
                       </td>
                       <td className="py-3.5 px-4">
@@ -1837,7 +1878,7 @@ export default function AdminDashboard() {
                 })}
                 {filteredStudents.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="py-16 text-center">
+                    <td colSpan={7} className="py-16 text-center">
                       <div className="flex flex-col items-center gap-2">
                         <Users className="h-8 w-8 text-muted-foreground/30" />
                         <p className="text-muted-foreground text-sm">
@@ -1853,6 +1894,15 @@ export default function AdminDashboard() {
         </CardContent>
       </Card>
 
+        </TabsContent>
+
+        <TabsContent value="teachers" className="mt-0">
+          <TeachersSection
+            orgId={orgId}
+            totalSeats={stats.total}
+            usedSeats={stats.used}
+            onChanged={fetchDashboardData}
+          />
         </TabsContent>
 
         <TabsContent value="analytics" className="mt-0">

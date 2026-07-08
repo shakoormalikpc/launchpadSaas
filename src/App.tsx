@@ -14,6 +14,7 @@ import CompleteProfile from "./pages/auth/CompleteProfile";
 import Profile from "./pages/Profile";
 import Dashboard from "./pages/Dashboard";
 import AdminDashboard from "./pages/admin/AdminDashboard"; // Naya page import
+import TeacherDashboard from "./pages/teacher/TeacherDashboard";
 import Demo from "./pages/Demo";
 import { AuthProvider } from "./contexts/AuthContext";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
@@ -69,6 +70,16 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* Teacher Dashboard */}
+            <Route
+              path="/teacher-dashboard"
+              element={
+                <ProtectedRoute>
+                  <TeacherDashboard />
                 </ProtectedRoute>
               }
             />

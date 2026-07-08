@@ -6,6 +6,7 @@ Vite 5 + React 18 + TypeScript 5 | React Router v6 | Supabase (Auth, DB, Storage
 ## Roles
 - `student` → `/dashboard` + lesson chat
 - `org_admin` → `/admin-dashboard` (blocked from student pages)
+- `teacher` → `/teacher-dashboard` (blocked from admin + student pages); created by org admin via `create-teacher` Edge Function
 - No role → `/complete-profile`
 
 ## Routes (`src/App.tsx`)
@@ -17,6 +18,7 @@ Vite 5 + React 18 + TypeScript 5 | React Router v6 | Supabase (Auth, DB, Storage
 | `/complete-profile` | `CompleteProfile` | Auth (no role) |
 | `/dashboard` | `Dashboard` | student |
 | `/admin-dashboard` | `AdminDashboard` | org_admin |
+| `/teacher-dashboard` | `TeacherDashboard` | teacher |
 | `/profile` | `Profile` | Auth |
 
 ## Database (Supabase)
@@ -24,7 +26,8 @@ Vite 5 + React 18 + TypeScript 5 | React Router v6 | Supabase (Auth, DB, Storage
 |---|---|
 | `profiles` | `id`, `first_name`, `last_name`, `role`, `group_name`, `avatar_url` |
 | `organizations` | `admin_id`, `name`, `total_seats`, `used_seats` |
-| `licenses` | `org_id`, `student_email`, `course_type`, `is_active`, `bundle_id`, `user_id` |
+| `licenses` | `org_id`, `student_email`, `course_type`, `is_active`, `bundle_id`, `user_id`, `teacher_id` (nullable — which teacher issued it) |
+| `teachers` | `org_id`, `user_id`, `teacher_email`, `allocated_seats`, `used_seats` (trigger-synced from licenses) |
 | `purchases` | `org_id`, `bundle_id`, `seats_purchased`, `amount_paid`, `stripe_payment_id` |
 | `user_progress` | `user_id`, `lesson_id`, `status`, `score_post`, `score_post_total` |
 | `lesson_states` | `user_id`, `lesson_id`, `state` (jsonb), `messages` (jsonb) |
@@ -32,6 +35,9 @@ Vite 5 + React 18 + TypeScript 5 | React Router v6 | Supabase (Auth, DB, Storage
 **RPC:**
 - `increment_used_seats(org_id_param uuid)` — increments `used_seats` on the org row
 - `get_bundle_seat_summary(org_id_param uuid)` → `TABLE(bundle_id uuid, bundle_name text, purchased int, assigned int, available int)` — per-bundle seat breakdown for an org; only returns bundles where `purchased > 0`
+- **Teacher tier** (migration `20260708000000_add_teacher_management.sql`, all SECURITY DEFINER, org row locked for seat math): `admin_create_teacher` (service-role only, used by `create-teacher` Edge Function), `adjust_teacher_seats`, `remove_teacher` (students keep access, quota returns to pool), `get_org_teacher_summary`, `get_teacher_dashboard` (bundles expose only `has_seats` — org counts hidden from teachers), `get_teacher_students`, `teacher_invite_student` (quota + bundle gated), `teacher_remove_student`
+- **Teacher magic links** (`20260708040000`): `org_bundle_invites.teacher_id` (NULL = admin link), `get_or_create_teacher_invite_code(bundle)` mints `ORG-BUNDLE-T####` codes; `claim_bundle_seat` gained `teacher_id_param` and returns `teacher_full` when the owning teacher's quota is exhausted (join-via-code maps it to 409)
+- **Teacher analytics** (`20260708050000`): `get_teacher_analytics(date_from, date_to, lesson_id_param, student_id_param)` — same jsonb shape as `get_org_analytics` but scoped to the calling teacher's students; `get_teacher_students` also returns `user_id`. Frontend: `AnalyticsSection`/`useOrgAnalytics` take `scope: "org" | "teacher"`; teacher dashboard has Overview + Reports & Analytics tabs; admin Participant Directory shows an "Invited By" column
 
 **Storage:** `avatars` bucket (must be public — not automated)
 

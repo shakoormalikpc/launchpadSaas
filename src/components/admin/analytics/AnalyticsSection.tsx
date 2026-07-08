@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Loader2, TrendingUp, TrendingDown, Users, Repeat2, GraduationCap } from "lucide-react";
 import { toast } from "sonner";
-import { useOrgAnalytics } from "@/hooks/useOrgAnalytics";
+import { useOrgAnalytics, type AnalyticsScope } from "@/hooks/useOrgAnalytics";
 import { generateAnalyticsSummary } from "@/lib/analyticsSummary";
 import { exportAnalyticsToExcel, exportAnalyticsToPDF } from "@/lib/analyticsExport";
 import type { AnalyticsFilters } from "@/types/analytics";
@@ -17,6 +17,8 @@ interface AnalyticsSectionProps {
   orgName: string;
   /** Full student roster (from licenses) for the student filter dropdown. */
   roster: StudentOption[];
+  /** "org" (admin, org-wide — default) or "teacher" (calling teacher's students only). */
+  scope?: AnalyticsScope;
 }
 
 const EMPTY_FILTERS: AnalyticsFilters = {
@@ -44,12 +46,12 @@ const pct = (v: number | null): string => (v === null ? "—" : `${v}%`);
  * @param props - Org context and the student roster for filtering.
  * @returns The analytics section element.
  */
-export function AnalyticsSection({ orgId, orgName, roster }: AnalyticsSectionProps): JSX.Element {
+export function AnalyticsSection({ orgId, orgName, roster, scope = "org" }: AnalyticsSectionProps): JSX.Element {
   const [filters, setFilters] = useState<AnalyticsFilters>(EMPTY_FILTERS);
   const [datePreset, setDatePreset] = useState<DatePreset>("all");
   const [exporting, setExporting] = useState(false);
 
-  const { analytics, isLoading, isFetching, isError, error } = useOrgAnalytics(orgId, filters);
+  const { analytics, isLoading, isFetching, isError, error } = useOrgAnalytics(orgId, filters, scope);
 
   const summary = useMemo(
     () => generateAnalyticsSummary(analytics, filters, orgName),

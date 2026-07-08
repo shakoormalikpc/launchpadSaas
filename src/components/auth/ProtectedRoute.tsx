@@ -98,12 +98,29 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
         return <Navigate to="/admin-dashboard" replace />;
     }
 
+    // Teachers only get the teacher dashboard — block admin/student areas
+    if (userRole === "teacher" &&
+        (location.pathname.startsWith("/admin-dashboard") || location.pathname.startsWith("/dashboard"))) {
+        console.log("ProtectedRoute: Teacher trying to access another dashboard, redirecting to teacher-dashboard");
+        return <Navigate to="/teacher-dashboard" replace />;
+    }
+
+    // The teacher dashboard is only for teachers
+    if (location.pathname.startsWith("/teacher-dashboard") && userRole && userRole !== "teacher") {
+        console.log("ProtectedRoute: Non-teacher trying to access teacher-dashboard, redirecting by role");
+        return <Navigate to={userRole === "org_admin" ? "/admin-dashboard" : "/dashboard"} replace />;
+    }
+
     // Root path (/) redirect based on role
     // Students stay at "/" (ChatContainer is their home/lesson selector)
     if (location.pathname === "/" && !authLoading) {
         if (userRole === "org_admin") {
             console.log("ProtectedRoute: Root path - redirecting org_admin to admin-dashboard");
             return <Navigate to="/admin-dashboard" replace />;
+        }
+        if (userRole === "teacher") {
+            console.log("ProtectedRoute: Root path - redirecting teacher to teacher-dashboard");
+            return <Navigate to="/teacher-dashboard" replace />;
         }
         // No role yet → complete profile first
         if (!userRole) {

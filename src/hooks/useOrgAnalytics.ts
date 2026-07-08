@@ -20,26 +20,40 @@ const EMPTY_ANALYTICS: OrgAnalytics = {
   trend: [],
 };
 
+/** Whose students the analytics cover: the whole org (admin) or only the
+ * calling teacher's students. */
+export type AnalyticsScope = "org" | "teacher";
+
 /**
- * Fetches filterable analytics for an organization via the `get_org_analytics`
- * RPC. Results are cached per (orgId + filters) by TanStack Query and refetched
- * whenever a filter changes.
- * @param orgId - The organization's UUID, or null until it has loaded.
+ * Fetches filterable analytics via `get_org_analytics` (admin, org-wide) or
+ * `get_teacher_analytics` (teacher, own students only — self-authorizing, no
+ * org id needed). Results are cached per (scope + orgId + filters) by TanStack
+ * Query and refetched whenever a filter changes.
+ * @param orgId - The organization's UUID (admin scope), or null until loaded.
  * @param filters - Active date-range / lesson / student filters.
+ * @param scope - "org" (default) or "teacher".
  * @returns The analytics payload plus query status helpers.
  */
-export const useOrgAnalytics = (orgId: string | null, filters: AnalyticsFilters) => {
+export const useOrgAnalytics = (
+  orgId: string | null,
+  filters: AnalyticsFilters,
+  scope: AnalyticsScope = "org"
+) => {
   const query = useQuery({
-    queryKey: ["org-analytics", orgId, filters],
-    enabled: !!orgId,
+    queryKey: ["org-analytics", scope, orgId, filters],
+    enabled: scope === "teacher" || !!orgId,
     queryFn: async (): Promise<OrgAnalytics> => {
-      const { data, error } = await (supabase as any).rpc("get_org_analytics", {
-        org_id_param: orgId,
+      const commonParams = {
         date_from: filters.dateFrom,
         date_to: filters.dateTo,
         lesson_id_param: filters.lessonId,
         student_id_param: filters.studentId,
-      });
+      };
+
+      const { data, error } =
+        scope === "teacher"
+          ? await supabase.rpc("get_teacher_analytics", commonParams)
+          : await supabase.rpc("get_org_analytics", { org_id_param: orgId, ...commonParams });
 
       if (error) throw error;
       return (data as OrgAnalytics) ?? EMPTY_ANALYTICS;

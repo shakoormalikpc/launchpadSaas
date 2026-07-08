@@ -155,7 +155,9 @@ export default function SignUp() {
                 await supabase.auth.signOut();
 
                 if (joinRes.status === 409) {
+                    // Server distinguishes org-full vs teacher-quota-full — show its message.
                     toast.error(
+                        joinJson.error ??
                         "Registration failed. All available seats for this organization's bundle are completely filled."
                     );
                 } else if (joinRes.status === 404) {

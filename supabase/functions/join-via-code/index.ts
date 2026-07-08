@@ -79,11 +79,13 @@ Deno.serve(async (req: Request): Promise<Response> => {
       );
     }
 
-    // ── Resolve the code → (org_id, bundle_id) ───────────────────────────────
+    // ── Resolve the code → (org_id, bundle_id, teacher_id?) ──────────────────
+    // teacher_id is null for admin links; set for teacher-scoped links, in
+    // which case the claim below also enforces that teacher's seat quota.
     const normalizedCode = invite_code.trim().toUpperCase();
     const { data: invite, error: inviteError } = await supabase
       .from("org_bundle_invites")
-      .select("org_id, bundle_id")
+      .select("org_id, bundle_id, teacher_id")
       .eq("invite_code", normalizedCode)
       .maybeSingle();
 
@@ -107,6 +109,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
       bundle_id_param: invite.bundle_id,
       user_id_param: userId,
       student_email_param: userEmail,
+      teacher_id_param: invite.teacher_id ?? null,
     });
 
     if (claimError) {
@@ -121,6 +124,16 @@ Deno.serve(async (req: Request): Promise<Response> => {
         JSON.stringify({
           error:
             "Registration failed. All available seats for this organization's bundle are completely filled.",
+        }),
+        { status: 409, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    if (result === "teacher_full") {
+      return new Response(
+        JSON.stringify({
+          error:
+            "Registration failed. This teacher's seats are completely filled. Please ask your teacher for a new link once seats open up.",
         }),
         { status: 409, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
