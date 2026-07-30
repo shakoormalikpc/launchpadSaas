@@ -9,6 +9,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { Loader2, LinkIcon } from "lucide-react";
 import launchpadLogo from "@/assets/launchpad-logo.png";
+import { Seo } from "@/components/seo/Seo";
 
 /** Which registration path the card is showing. */
 type SignUpRole = "student" | "org";
@@ -380,6 +381,7 @@ export default function SignUp() {
 
     return (
         <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2 bg-background font-sans">
+            <Seo title="Create Account" description="Create your LaunchPad Money Mentor account to start learning financial literacy — earning, saving, budgeting, and smart money decisions." path="/signup" noindex />
             <div className="hidden bg-muted lg:block">
                 <div className="h-full w-full bg-slate-900 relative flex flex-col items-center justify-center p-12 text-center">
                     <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" />

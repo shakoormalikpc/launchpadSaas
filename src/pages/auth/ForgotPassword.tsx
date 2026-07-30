@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Loader2, MailCheck, ArrowLeft } from "lucide-react";
 import launchpadLogo from "@/assets/launchpad-logo.png";
+import { Seo } from "@/components/seo/Seo";
 
 /** Basic RFC-ish email shape check to catch obvious typos before hitting the API. */
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -61,6 +62,7 @@ export default function ForgotPassword() {
 
     return (
         <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2">
+            <Seo title="Reset Password" description="Reset your LaunchPad Money Mentor account password." path="/forgot-password" noindex nofollow />
             <div className="hidden bg-muted lg:block">
                 <div className="h-full w-full object-cover bg-slate-900 relative flex flex-col items-center justify-center p-12 text-center text-white">
                     <img src={launchpadLogo} alt="Logo" className="h-24 w-auto mb-8" />

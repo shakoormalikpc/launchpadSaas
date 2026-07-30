@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import launchpadLogo from "@/assets/launchpad-logo.png";
+import { Seo } from "@/components/seo/Seo";
 
 /** Sentinel value stored in profiles.group_name to identify demo accounts. */
 const DEMO_GROUP_NAME = "__demo__";
@@ -102,6 +103,7 @@ export default function DemoSignUp() {
 
   return (
     <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2 bg-background font-sans">
+      <Seo title="Start Your Free Demo" description="Create your free LaunchPad demo account to try 3 interactive financial literacy lessons." path="/demo/signup" noindex nofollow />
       {/* Left panel */}
       <div className="hidden lg:block">
         <div className="h-full w-full bg-slate-900 relative flex flex-col items-center justify-center p-12 text-center">

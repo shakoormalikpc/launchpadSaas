@@ -2,6 +2,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { Navigate, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
+import { Seo } from "@/components/seo/Seo";
 
 interface ProtectedRouteProps {
     children: React.ReactNode;
@@ -130,5 +131,11 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
         // student (or any other role) → stay at "/"
     }
 
-    return <>{children}</>;
+    // Authenticated application area — never index private user content.
+    return (
+        <>
+            <Seo title="LaunchPad Money Mentor" titleFull noindex nofollow />
+            {children}
+        </>
+    );
 };

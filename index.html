@@ -3,27 +3,167 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LaunchPad Money Mentor | Financial Literacy for Students</title>
-    <meta name="description" content="Learn financial literacy with LaunchPad Money Mentor - your interactive guide to earning, saving, and managing money. Designed for students ages 12-19." />
+    <meta name="theme-color" content="#0f172a" />
+
+    <title>K-12 Financial Literacy Curriculum for Schools | LaunchPad</title>
+    <meta
+      name="description"
+      content="A K-12 financial literacy curriculum for schools: 14 interactive, standards-aligned personal finance lessons with quizzes and teacher dashboards."
+    />
     <meta name="author" content="LaunchPad Financial Literacy" />
+    <link rel="canonical" href="https://app.launchpadfinancialliteracy.com/" />
 
-    <meta property="og:title" content="LaunchPad Money Mentor" />
-    <meta property="og:description" content="Your interactive financial literacy guide. Learn about earning money, budgeting, and planning your financial future." />
+    <!-- Default robots directive; overridden per-route at runtime by the Seo component -->
+    <meta name="robots" content="index, follow" />
+
+    <!-- Google Search Console verification -->
+    <meta name="google-site-verification" content="Jlx95ut_cPCgwdLWpchMiQ0xfcs-YDDjn7szPIoVous" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="K-12 Financial Literacy Curriculum for Schools | LaunchPad" />
+    <meta property="og:description" content="A K-12 financial literacy curriculum for schools: 14 interactive, standards-aligned personal finance lessons with quizzes and teacher dashboards." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta property="og:url" content="https://app.launchpadfinancialliteracy.com/" />
+    <meta property="og:site_name" content="LaunchPad Money Mentor" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://app.launchpadfinancialliteracy.com/social-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="LaunchPad Money Mentor — financial literacy program for schools and teachers" />
 
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@LaunchPadMoney" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-    
+    <meta name="twitter:title" content="K-12 Financial Literacy Curriculum for Schools | LaunchPad" />
+    <meta name="twitter:description" content="A K-12 financial literacy curriculum for schools: 14 interactive, standards-aligned personal finance lessons with quizzes and teacher dashboards." />
+    <meta name="twitter:image" content="https://app.launchpadfinancialliteracy.com/social-card.png" />
+    <meta name="twitter:image:alt" content="LaunchPad Money Mentor — financial literacy program for schools and teachers" />
+
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Load fonts without blocking render: preload the stylesheet, then flip it to
+         all-media once fetched. font-display=swap keeps text visible meanwhile. -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
+      />
+    </noscript>
+
+    <!--
+      Site identity. The brand's canonical website is the separate marketing
+      site at https://launchpadfinancialliteracy.com; this host is the
+      application portal. The Organization entity therefore points at the real
+      website (consolidating brand signals there), and the WebSite entity below
+      describes this application portal specifically.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "EducationalOrganization",
+            "@id": "https://launchpadfinancialliteracy.com/#organization",
+            "name": "LaunchPad Financial Literacy",
+            "alternateName": "LaunchPad Money Mentor",
+            "url": "https://launchpadfinancialliteracy.com/",
+            "logo": "https://app.launchpadfinancialliteracy.com/favicon.png",
+            "description": "A financial literacy education program for schools, teachers, and students, covering budgeting, saving, investing, credit, banking, and smart money decisions.",
+            "email": "clientcare@launchpadfinancialliteracy.com",
+            "telephone": "+1-833-427-2739",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Detroit",
+              "addressRegion": "MI",
+              "addressCountry": "US"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "telephone": "+1-833-427-2739",
+              "email": "clientcare@launchpadfinancialliteracy.com",
+              "areaServed": "US",
+              "availableLanguage": "en"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://app.launchpadfinancialliteracy.com/#website",
+            "url": "https://app.launchpadfinancialliteracy.com/",
+            "name": "LaunchPad Money Mentor — Application Portal",
+            "publisher": { "@id": "https://launchpadfinancialliteracy.com/#organization" },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://app.launchpadfinancialliteracy.com/#webapp",
+            "name": "LaunchPad Money Mentor",
+            "url": "https://app.launchpadfinancialliteracy.com/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web browser",
+            "inLanguage": "en",
+            "isPartOf": { "@id": "https://app.launchpadfinancialliteracy.com/#website" },
+            "publisher": { "@id": "https://launchpadfinancialliteracy.com/#organization" },
+            "description": "A digital, standards-aligned K-12 financial literacy curriculum for schools and teachers, with 14 interactive personal finance lessons, quizzes, progress tracking, and teacher dashboards.",
+            "featureList": [
+              "14 structured financial literacy lessons",
+              "Pre-tests and post-tests with self-graded quizzes",
+              "Real-world financial scenarios",
+              "Student progress tracking",
+              "Completion certificates",
+              "Teacher and organization dashboards"
+            ]
+          },
+          {
+            "@type": "Course",
+            "@id": "https://app.launchpadfinancialliteracy.com/#program",
+            "name": "LaunchPad Financial Literacy Program",
+            "description": "A structured, standards-aligned K-12 financial literacy curriculum for schools and students: 14 lessons covering budgeting, saving, investing, credit, banking, taxes, and personal financial decision-making, with real-world scenarios and quizzes.",
+            "provider": { "@id": "https://launchpadfinancialliteracy.com/#organization" },
+            "url": "https://app.launchpadfinancialliteracy.com/",
+            "inLanguage": "en",
+            "educationalLevel": "K-12 (middle and high school)",
+            "teaches": [
+              "Budgeting",
+              "Saving",
+              "Investing",
+              "Banking",
+              "Credit and credit scores",
+              "Taxes and take-home pay",
+              "Consumer privacy",
+              "Personal financial decision making"
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body>
     <div id="root"></div>
+    <script>
+      // The homepage ("/") is prerendered into #root at build time. On any other
+      // route the SPA serves this same HTML, so clear that prerendered markup
+      // before the app mounts to avoid briefly flashing the homepage.
+      if (location.pathname !== "/") {
+        var r = document.getElementById("root");
+        if (r) r.innerHTML = "";
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

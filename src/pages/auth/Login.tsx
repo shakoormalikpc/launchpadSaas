@@ -9,6 +9,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import launchpadLogo from "@/assets/launchpad-logo.png";
+import { Seo } from "@/components/seo/Seo";
 
 /** Which audience the sign-in card is currently framed for. Cosmetic only —
  * sign-in itself is unified; role-based routing happens in ProtectedRoute. */
@@ -49,6 +50,7 @@ export default function Login() {
 
     return (
         <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2">
+            <Seo title="Sign In" description="Sign in to your LaunchPad Money Mentor account to continue your financial literacy lessons." path="/login" noindex />
             <div className="hidden bg-muted lg:block">
                  <div className="h-full w-full object-cover bg-slate-900 relative flex flex-col items-center justify-center p-12 text-center text-white">
                     <img src={launchpadLogo} alt="Logo" className="h-24 w-auto mb-8" />

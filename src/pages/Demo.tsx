@@ -10,6 +10,7 @@ import {
   DollarSign,
 } from "lucide-react";
 import launchpadLogo from "@/assets/launchpad-logo.png";
+import { Seo } from "@/components/seo/Seo";
 
 const DEMO_LESSONS = [
   {
@@ -51,6 +52,16 @@ const FULL_VERSION_FEATURES = [
 export default function Demo() {
   return (
     <div className="min-h-screen bg-background font-sans">
+      {/* Application demo/preview — not a marketing page. The brand's SEO
+          homepage lives on the separate WordPress site at the apex domain, so
+          this route is noindex to avoid competing with it. */}
+      <Seo
+        title="Try LaunchPad Free — Interactive Financial Literacy Demo"
+        titleFull
+        description="Experience 3 free interactive financial literacy lessons with AI-powered guidance. See how LaunchPad helps students master earning, budgeting, and money management — no credit card required."
+        path="/demo"
+        noindex
+      />
       {/* Sticky header */}
       <header className="border-b border-border bg-background/95 backdrop-blur sticky top-0 z-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">

@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Loader2, ShieldCheck, AlertTriangle } from "lucide-react";
 import launchpadLogo from "@/assets/launchpad-logo.png";
+import { Seo } from "@/components/seo/Seo";
 
 /** Minimum length we enforce client-side (Supabase's own minimum may be lower). */
 const MIN_PASSWORD_LENGTH = 8;
@@ -97,6 +98,7 @@ export default function UpdatePassword() {
 
     return (
         <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2">
+            <Seo title="Set a New Password" description="Set a new password for your LaunchPad Money Mentor account." path="/update-password" noindex nofollow />
             <div className="hidden bg-muted lg:block">
                 <div className="h-full w-full object-cover bg-slate-900 relative flex flex-col items-center justify-center p-12 text-center text-white">
                     <img src={launchpadLogo} alt="Logo" className="h-24 w-auto mb-8" />

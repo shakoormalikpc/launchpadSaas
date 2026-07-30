@@ -1,14 +1,25 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
+# robots.txt for app.launchpadfinancialliteracy.com
+#
+# This host serves the LaunchPad financial-literacy learning *platform*. It has
+# its own public, indexable product homepage ("/"), while authenticated app
+# areas and auth/one-time flows are kept out of search. The separate company
+# marketing site at https://launchpadfinancialliteracy.com maintains its own
+# sitemap. robots.txt is used here only to save crawl budget, not as the sole
+# indexing control (private pages also carry per-page `noindex` meta tags).
 
 User-agent: *
 Allow: /
+
+# Private application areas (authenticated, no public value)
+Disallow: /dashboard
+Disallow: /admin-dashboard
+Disallow: /teacher-dashboard
+Disallow: /profile
+Disallow: /complete-profile
+
+# Authentication action / one-time flows
+Disallow: /forgot-password
+Disallow: /update-password
+Disallow: /demo/signup
+
+Sitemap: https://app.launchpadfinancialliteracy.com/sitemap.xml
