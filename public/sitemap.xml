@@ -1,16 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Sitemap for the LaunchPad application subdomain (app.launchpadfinancialliteracy.com).
-  Only public, indexable pages are listed. The public product homepage is the
-  single SEO surface for this subdomain; auth pages, dashboards, private user
-  content, and the /demo preview (noindex) are intentionally excluded. The
-  company marketing site at the apex domain maintains its own separate sitemap.
+  Only public, indexable pages are listed: the product homepage, the blog index,
+  and each blog post. Auth pages, dashboards, private user content, and the
+  /demo preview (noindex) are intentionally excluded. The company marketing site
+  at the apex domain maintains its own separate sitemap.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://app.launchpadfinancialliteracy.com/</loc>
-    <lastmod>2026-07-30</lastmod>
+    <lastmod>2026-07-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://app.launchpadfinancialliteracy.com/blog</loc>
+    <lastmod>2026-07-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://app.launchpadfinancialliteracy.com/blog/how-schools-meet-state-financial-literacy-requirements</loc>
+    <lastmod>2026-07-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

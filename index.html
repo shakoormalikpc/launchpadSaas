@@ -166,10 +166,14 @@
   <body>
     <div id="root"></div>
     <script>
-      // The homepage ("/") is prerendered into #root at build time. On any other
-      // route the SPA serves this same HTML, so clear that prerendered markup
-      // before the app mounts to avoid briefly flashing the homepage.
-      if (location.pathname !== "/") {
+      // Public pages ("/", "/blog", each "/blog/<slug>") are prerendered into
+      // #root at build time, each into its own HTML file. Any other route is
+      // served one of these files (via SPA fallback), so clear the prerendered
+      // markup before the app mounts when the current path doesn't match the
+      // page this file was prerendered for — avoids briefly flashing the wrong
+      // content. The prerenderer rewrites the value below per output file.
+      window.__PRERENDERED_PATH__ = "/";
+      if (location.pathname !== window.__PRERENDERED_PATH__) {
         var r = document.getElementById("root");
         if (r) r.innerHTML = "";
       }

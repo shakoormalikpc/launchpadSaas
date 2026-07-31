@@ -26,6 +26,8 @@ const Dashboard = lazy(() => import("./pages/Dashboard"));
 const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
 const TeacherDashboard = lazy(() => import("./pages/teacher/TeacherDashboard"));
 const Demo = lazy(() => import("./pages/Demo"));
+const BlogIndex = lazy(() => import("./pages/blog/BlogIndex"));
+const BlogPost = lazy(() => import("./pages/blog/BlogPost"));
 
 const queryClient = new QueryClient();
 
@@ -82,6 +84,10 @@ const App = () => (
               <Route path="/update-password" element={<UpdatePassword />} />
               <Route path="/demo" element={<Demo />} />
               <Route path="/demo/signup" element={<DemoSignUp />} />
+
+              {/* Public blog (indexable) */}
+              <Route path="/blog" element={<BlogIndex />} />
+              <Route path="/blog/:slug" element={<BlogPost />} />
               <Route
                 path="/complete-profile"
                 element={

@@ -15,11 +15,10 @@ import {
   ArrowRight,
   CheckCircle2,
   Play,
-  Menu,
-  X,
   Phone,
   Mail,
   MapPin,
+  CalendarDays,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -27,31 +26,21 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Seo } from "@/components/seo/Seo";
-import { SITE_URL, DEFAULT_OG_IMAGE, getCurrentYear } from "@/lib/seo";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { LESSON_OPTIONS } from "@/utils/lessonNames";
+import { getAllPosts, getPostPath, formatPostDate, getReadingMinutes } from "@/data/blog";
+import { MarketingHeader } from "@/components/marketing/MarketingHeader";
+import { MarketingFooter } from "@/components/marketing/MarketingFooter";
+import {
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_TEL,
+  CONTACT_EMAIL,
+} from "@/lib/contact";
 import launchpadLogo from "@/assets/launchpad-logo.png";
-
-/** Company (marketing) website — separate WordPress site at the apex domain. */
-const COMPANY_SITE_URL = "https://launchpadfinancialliteracy.com";
-
-/** Official contact details (National Headquarters: Detroit, Michigan). */
-const CONTACT_PHONE_DISPLAY = "(833) 427-2739";
-const CONTACT_PHONE_TEL = "+18334272739";
-const CONTACT_EMAIL = "clientcare@launchpadfinancialliteracy.com";
 
 /** LaunchPad intro video (Vimeo) embed URL. */
 const INTRO_VIDEO_EMBED =
   "https://player.vimeo.com/video/1213147615?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479";
-
-/** Primary navigation targets (on-page anchors + real app destinations). */
-const NAV_LINKS = [
-  { label: "Platform", href: "#platform" },
-  { label: "Watch", href: "#video" },
-  { label: "Topics", href: "#topics" },
-  { label: "How it works", href: "#how-it-works" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
-];
 
 /** Real, in-product platform capabilities (verified against the codebase). */
 const FEATURES = [
@@ -205,10 +194,8 @@ const FAQS = [
  * @returns The rendered homepage.
  */
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState(false);
   const [contactForm, setContactForm] = useState({ name: "", email: "", message: "" });
-  const year = getCurrentYear();
 
   /**
    * Handles the contact form submission by composing a pre-filled email to
@@ -268,82 +255,7 @@ export default function Home() {
         jsonLd={jsonLd}
       />
 
-      {/* Header */}
-      <header className="border-b border-border bg-background/95 backdrop-blur sticky top-0 z-30">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-          <a href="#top" className="flex items-center gap-2" aria-label="LaunchPad Money Mentor home">
-            <img
-              src={launchpadLogo}
-              alt="LaunchPad Money Mentor"
-              width={1920}
-              height={658}
-              className="h-9 w-auto"
-            />
-          </a>
-
-          <nav className="hidden md:flex items-center gap-6" aria-label="Primary">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="hidden md:flex items-center gap-3">
-            <Link to="/login">
-              <Button variant="ghost" size="sm">
-                Member Login
-              </Button>
-            </Link>
-            <Link to="/demo">
-              <Button size="sm">Try the Free Demo</Button>
-            </Link>
-          </div>
-
-          {/* Mobile menu toggle */}
-          <button
-            type="button"
-            className="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-md hover:bg-accent"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((o) => !o)}
-          >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-
-        {/* Mobile nav */}
-        {menuOpen && (
-          <nav className="md:hidden border-t border-border bg-background px-4 py-3 space-y-1" aria-label="Mobile">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="block rounded-md px-3 py-2 text-sm font-medium text-foreground hover:bg-accent"
-                onClick={() => setMenuOpen(false)}
-              >
-                {link.label}
-              </a>
-            ))}
-            <div className="flex gap-3 pt-2">
-              <Link to="/login" className="flex-1" onClick={() => setMenuOpen(false)}>
-                <Button variant="outline" size="sm" className="w-full">
-                  Member Login
-                </Button>
-              </Link>
-              <Link to="/demo" className="flex-1" onClick={() => setMenuOpen(false)}>
-                <Button size="sm" className="w-full">
-                  Try the Free Demo
-                </Button>
-              </Link>
-            </div>
-          </nav>
-        )}
-      </header>
+      <MarketingHeader />
 
       <main id="top">
         {/* Hero */}
@@ -567,6 +479,60 @@ export default function Home() {
           </div>
         </section>
 
+        {/* From the blog */}
+        <section id="blog" className="max-w-5xl mx-auto px-4 sm:px-6 py-14">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-3">From the blog</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Insights on financial literacy education and helping students build real-world money
+              skills.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {getAllPosts()
+              .slice(0, 3)
+              .map((post) => (
+                <article
+                  key={post.slug}
+                  className="group overflow-hidden rounded-xl border border-border bg-card shadow-soft transition-shadow hover:shadow-card"
+                >
+                  <Link to={getPostPath(post)} className="block">
+                    <img
+                      src={post.heroImage}
+                      alt={post.heroImageAlt}
+                      width={1376}
+                      height={768}
+                      className="aspect-[16/9] w-full object-cover"
+                    />
+                    <div className="p-5">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                        <span className="inline-flex items-center gap-1.5">
+                          <CalendarDays className="h-3.5 w-3.5" />
+                          {formatPostDate(post.datePublished)}
+                        </span>
+                        <span>{getReadingMinutes(post)} min read</span>
+                      </div>
+                      <h3 className="mt-3 font-semibold text-foreground group-hover:text-primary">
+                        {post.h1}
+                      </h3>
+                      <p className="mt-2 text-sm text-muted-foreground line-clamp-3">
+                        {post.excerpt}
+                      </p>
+                    </div>
+                  </Link>
+                </article>
+              ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link to="/blog">
+              <Button variant="outline" size="lg" className="px-8 text-base">
+                View all posts
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+        </section>
+
         {/* Demo CTA */}
         <section className="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center">
           <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-3">
@@ -718,104 +684,7 @@ export default function Home() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-border bg-background">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
-            <div className="max-w-xs">
-              <img
-                src={launchpadLogo}
-                alt="LaunchPad Money Mentor"
-                width={1920}
-                height={658}
-                className="h-9 w-auto mb-3"
-              />
-              <p className="text-sm text-muted-foreground">
-                An interactive financial literacy learning platform helping students build practical
-                money skills for real life.
-              </p>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-8">
-              <div>
-                <h3 className="text-sm font-semibold text-foreground mb-3">Platform</h3>
-                <ul className="space-y-2 text-sm">
-                  <li>
-                    <a href="#platform" className="text-muted-foreground hover:text-foreground">
-                      Features
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#topics" className="text-muted-foreground hover:text-foreground">
-                      Topics
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#faq" className="text-muted-foreground hover:text-foreground">
-                      FAQ
-                    </a>
-                  </li>
-                  <li>
-                    <Link to="/demo" className="text-muted-foreground hover:text-foreground">
-                      Demo
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-foreground mb-3">Account</h3>
-                <ul className="space-y-2 text-sm">
-                  <li>
-                    <Link to="/login" className="text-muted-foreground hover:text-foreground">
-                      Member Login
-                    </Link>
-                  </li>
-                  <li>
-                    <a
-                      href={COMPANY_SITE_URL}
-                      className="text-muted-foreground hover:text-foreground"
-                      rel="noopener"
-                    >
-                      Company Website
-                    </a>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-foreground mb-3">Contact</h3>
-                <ul className="space-y-2 text-sm">
-                  <li className="text-muted-foreground">Detroit, Michigan</li>
-                  <li>
-                    <a
-                      href={`tel:${CONTACT_PHONE_TEL}`}
-                      className="text-muted-foreground hover:text-foreground"
-                    >
-                      {CONTACT_PHONE_DISPLAY}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={`mailto:${CONTACT_EMAIL}`}
-                      className="text-muted-foreground hover:text-foreground break-all"
-                    >
-                      {CONTACT_EMAIL}
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#contact" className="text-muted-foreground hover:text-foreground">
-                      Contact form
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div className="mt-10 border-t border-border pt-6 text-center">
-            <p className="text-xs text-muted-foreground">
-              &copy; {year} LaunchPad Financial Literacy. All rights reserved.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <MarketingFooter />
     </div>
   );
 }
