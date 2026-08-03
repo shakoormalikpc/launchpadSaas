@@ -4,10 +4,13 @@ import { StaticRouter } from "react-router-dom/server";
 import Home from "./pages/Home";
 import BlogIndex from "./pages/blog/BlogIndex";
 import { BlogPostView } from "./pages/blog/BlogPostView";
+import Author from "./pages/Author";
+import Contact from "./pages/Contact";
 import {
   getAllPosts,
   getPostPath,
   buildBlogPostingJsonLd,
+  EDWARD_FOXWORTH,
 } from "./data/blog";
 import { SITE_URL } from "./lib/seo";
 
@@ -69,6 +72,30 @@ export function getPrerenderRoutes(): PrerenderRoute[] {
         description:
           "Insights on financial literacy education, state personal finance requirements, and teaching real-world money skills in K-12 schools.",
         path: "/blog",
+        type: "website",
+      },
+    },
+    {
+      path: "/author",
+      element: <Author />,
+      head: {
+        title: "About the Author: Edward Foxworth III | LaunchPad",
+        description:
+          "Meet Edward Foxworth III, MBA, MAET — founder of APEX Leadership Academy and creator of LaunchPad Financial Literacy, empowering students with real-world money skills.",
+        path: "/author",
+        type: "article",
+        image: `${SITE_URL}${EDWARD_FOXWORTH.photo}`,
+        imageAlt: EDWARD_FOXWORTH.photoAlt,
+      },
+    },
+    {
+      path: "/contact",
+      element: <Contact />,
+      head: {
+        title: "Contact Us | LaunchPad Money Mentor",
+        description:
+          "Contact LaunchPad Money Mentor. Reach our Detroit, Michigan headquarters by phone or email — we're happy to help your school or classroom.",
+        path: "/contact",
         type: "website",
       },
     },

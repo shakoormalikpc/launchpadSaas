@@ -28,6 +28,8 @@ const TeacherDashboard = lazy(() => import("./pages/teacher/TeacherDashboard"));
 const Demo = lazy(() => import("./pages/Demo"));
 const BlogIndex = lazy(() => import("./pages/blog/BlogIndex"));
 const BlogPost = lazy(() => import("./pages/blog/BlogPost"));
+const Author = lazy(() => import("./pages/Author"));
+const Contact = lazy(() => import("./pages/Contact"));
 
 const queryClient = new QueryClient();
 
@@ -85,9 +87,11 @@ const App = () => (
               <Route path="/demo" element={<Demo />} />
               <Route path="/demo/signup" element={<DemoSignUp />} />
 
-              {/* Public blog (indexable) */}
+              {/* Public, indexable marketing pages */}
               <Route path="/blog" element={<BlogIndex />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
+              <Route path="/author" element={<Author />} />
+              <Route path="/contact" element={<Contact />} />
               <Route
                 path="/complete-profile"
                 element={

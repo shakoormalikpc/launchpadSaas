@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Rocket,
@@ -15,27 +15,17 @@ import {
   ArrowRight,
   CheckCircle2,
   Play,
-  Phone,
-  Mail,
-  MapPin,
   CalendarDays,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
 import { Seo } from "@/components/seo/Seo";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { LESSON_OPTIONS } from "@/utils/lessonNames";
 import { getAllPosts, getPostPath, formatPostDate, getReadingMinutes } from "@/data/blog";
 import { MarketingHeader } from "@/components/marketing/MarketingHeader";
 import { MarketingFooter } from "@/components/marketing/MarketingFooter";
-import {
-  CONTACT_PHONE_DISPLAY,
-  CONTACT_PHONE_TEL,
-  CONTACT_EMAIL,
-} from "@/lib/contact";
+import { ContactSection } from "@/components/marketing/ContactSection";
 import launchpadLogo from "@/assets/launchpad-logo.png";
 
 /** LaunchPad intro video (Vimeo) embed URL. */
@@ -195,24 +185,6 @@ const FAQS = [
  */
 export default function Home() {
   const [videoPlaying, setVideoPlaying] = useState(false);
-  const [contactForm, setContactForm] = useState({ name: "", email: "", message: "" });
-
-  /**
-   * Handles the contact form submission by composing a pre-filled email to
-   * client care and opening the visitor's default mail client. This keeps the
-   * form fully functional without any server-side/email infrastructure.
-   *
-   * @param event - The form submission event.
-   * @returns Nothing; navigates to a `mailto:` URL as a side effect.
-   */
-  const handleContactSubmit = (event: FormEvent<HTMLFormElement>): void => {
-    event.preventDefault();
-    const subject = `Website enquiry from ${contactForm.name || "a visitor"}`;
-    const body = `Name: ${contactForm.name}\nEmail: ${contactForm.email}\n\n${contactForm.message}`;
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`;
-  };
 
   // Organization, WebSite, WebApplication, and Course entities live statically
   // in index.html (present pre-JS for crawlers). Here we add the FAQPage (whose
@@ -408,6 +380,19 @@ export default function Home() {
                 The full course spans the money skills that matter in everyday life.
               </p>
             </div>
+            <figure className="mb-10">
+              <img
+                src="/images/launchpad-lessons.webp"
+                alt="The LaunchPad lesson library showing all 14 interactive financial literacy lessons as cards, each with a short description, estimated time, and topic tags."
+                width={1522}
+                height={1147}
+                loading="lazy"
+                className="mx-auto w-full max-w-4xl h-auto rounded-2xl border border-border shadow-card"
+              />
+              <figcaption className="mt-3 text-center text-sm text-muted-foreground">
+                Inside LaunchPad: the interactive lesson library students work through.
+              </figcaption>
+            </figure>
             <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {LESSON_OPTIONS.map((lesson, i) => (
                 <li
@@ -584,104 +569,7 @@ export default function Home() {
         </section>
 
         {/* Contact */}
-        <section id="contact" className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-3">Contact us</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Our National Headquarters is located in Detroit, Michigan. The fastest way to reach us
-              is by telephone or email — see our contact information below.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Contact details */}
-            <div className="space-y-4">
-              <div className="flex items-start gap-4 rounded-xl border border-border bg-card p-5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                  <MapPin className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground">National Headquarters</h3>
-                  <p className="text-sm text-muted-foreground">Detroit, Michigan</p>
-                </div>
-              </div>
-
-              <a
-                href={`tel:${CONTACT_PHONE_TEL}`}
-                className="flex items-start gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/40 hover:bg-accent"
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                  <Phone className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground">Phone</h3>
-                  <p className="text-sm text-muted-foreground">{CONTACT_PHONE_DISPLAY}</p>
-                </div>
-              </a>
-
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="flex items-start gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/40 hover:bg-accent"
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                  <Mail className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground">Email</h3>
-                  <p className="text-sm text-muted-foreground break-all">{CONTACT_EMAIL}</p>
-                </div>
-              </a>
-            </div>
-
-            {/* Contact form */}
-            <form
-              onSubmit={handleContactSubmit}
-              className="rounded-xl border border-border bg-card p-6 space-y-4"
-            >
-              <div className="space-y-2">
-                <Label htmlFor="contact-name">Name</Label>
-                <Input
-                  id="contact-name"
-                  name="name"
-                  autoComplete="name"
-                  required
-                  value={contactForm.name}
-                  onChange={(e) => setContactForm((f) => ({ ...f, name: e.target.value }))}
-                  placeholder="Your name"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="contact-email">Email</Label>
-                <Input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  value={contactForm.email}
-                  onChange={(e) => setContactForm((f) => ({ ...f, email: e.target.value }))}
-                  placeholder="you@school.org"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="contact-message">Message</Label>
-                <Textarea
-                  id="contact-message"
-                  name="message"
-                  required
-                  rows={4}
-                  value={contactForm.message}
-                  onChange={(e) => setContactForm((f) => ({ ...f, message: e.target.value }))}
-                  placeholder="How can we help your school or classroom?"
-                />
-              </div>
-              <Button type="submit" size="lg" className="w-full font-semibold">
-                <Mail className="mr-2 h-4 w-4" />
-                Send message
-              </Button>
-            </form>
-          </div>
-        </section>
+        <ContactSection headingLevel="h2" />
       </main>
 
       <MarketingFooter />

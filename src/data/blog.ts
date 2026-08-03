@@ -14,7 +14,43 @@ import { SITE_URL, SITE_NAME, canonicalUrl } from "@/lib/seo";
 export type BlogBlock =
   | { type: "heading"; text: string }
   | { type: "paragraph"; text: string }
-  | { type: "image"; src: string; alt: string };
+  | { type: "image"; src: string; alt: string }
+  | { type: "video"; youTubeId: string; title: string; label?: string };
+
+/** A post author with byline credentials and an "About the Author" bio. */
+export interface Author {
+  /** Full display name, e.g. "Edward Foxworth III". */
+  name: string;
+  /** Post-nominal credentials shown after the name, e.g. "MBA, MAET". */
+  credentials: string;
+  /** Short role/title line, e.g. "Founder & CEO of APEX Leadership Academy". */
+  title: string;
+  /** Absolute-from-root path to the author's headshot (WebP). */
+  photo: string;
+  /** Descriptive alt text for the author's headshot. */
+  photoAlt: string;
+  /** Ordered paragraphs that make up the "About the Author" bio. */
+  bio: string[];
+}
+
+/**
+ * Edward Foxworth III — creator of LaunchPad Financial Literacy and the author
+ * of the blog. Single source of truth for the byline and "About the Author"
+ * card rendered on each post.
+ */
+export const EDWARD_FOXWORTH: Author = {
+  name: "Edward Foxworth III",
+  credentials: "MBA, MAET",
+  title: "Founder & CEO, APEX Leadership Academy · Creator of LaunchPad Financial Literacy",
+  photo: "/images/author-edward-foxworth.webp",
+  photoAlt: "Portrait of Edward Foxworth III, founder of LaunchPad Financial Literacy.",
+  bio: [
+    "Edward Foxworth III, MBA, MAET is the Founder & CEO of APEX Leadership Academy, a nonprofit organization committed to preparing young people for lifelong success through leadership development, financial education, entrepreneurship, and workforce readiness. He is also the creator of LaunchPad Financial Literacy, an engaging financial education initiative that helps students develop the knowledge, confidence, and practical skills needed to make informed financial decisions.",
+    "As more states require personal finance education for high school graduation, Edward created LaunchPad Financial Literacy with a simple belief: every student deserves the opportunity to graduate with the financial knowledge and confidence to build a successful future. Today, LaunchPad partners with schools, youth organizations, and community leaders to deliver engaging, standards-aligned financial education that prepares students for the financial opportunities and responsibilities of adulthood.",
+    "The ELEVATE 1M Initiative is LaunchPad's national campaign with the goal of empowering one million young people by 2035 through high-quality financial literacy education. By bringing together educators, schools, nonprofits, employers, and community partners, the initiative is helping create a generation of financially capable young adults prepared to succeed in college, careers, entrepreneurship, and life.",
+    "Learn more about LaunchPad Financial Literacy and the ELEVATE 1M Initiative at www.LaunchPadFinancialLiteracy.com.",
+  ],
+};
 
 /** A published blog post. */
 export interface BlogPost {
@@ -28,8 +64,10 @@ export interface BlogPost {
   h1: string;
   /** One-line summary shown on the blog index and used for social/OG text. */
   excerpt: string;
-  /** Author display name / credentials. */
+  /** Author display name / credentials (byline text). */
   author: string;
+  /** Full author profile used for the byline link and "About the Author" card. */
+  authorProfile: Author;
   /** ISO date the post was published (YYYY-MM-DD). */
   datePublished: string;
   /** Absolute-from-root path to the hero image (WebP). */
@@ -46,6 +84,207 @@ export interface BlogPost {
  */
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "small-savings-can-lead-to-big-opportunities",
+    metaTitle: "Small Savings Can Lead to Big Opportunities",
+    metaDescription:
+      "Saving doesn't start with extra money — it starts with a habit. Learn how small, consistent savings build confidence and discipline, and how LaunchPad helps students begin.",
+    h1: "Small Savings Can Lead to Big Opportunities",
+    excerpt:
+      "Saving doesn't begin when there's money left over — it begins with the habit. Here's how small, consistent savings build a lifelong money mindset.",
+    author: "Edward Foxworth III, MBA, MAET",
+    authorProfile: EDWARD_FOXWORTH,
+    datePublished: "2026-08-03",
+    heroImage: "/images/small-savings-big-opportunities.webp",
+    heroImageAlt:
+      "A student drops a coin into a clear piggy bank while a tablet shows a savings tracker with goals for a first car fund and college textbooks, a graduate pictured in the background.",
+    content: [
+      {
+        type: "paragraph",
+        text: "Many families believe saving begins when there is extra money left over. In reality, saving begins with building the habit.",
+      },
+      {
+        type: "heading",
+        text: "Why it matters",
+      },
+      {
+        type: "paragraph",
+        text: "Students can become successful savers by consistently setting aside even small amounts of money.",
+      },
+      {
+        type: "heading",
+        text: "The opportunity",
+      },
+      {
+        type: "paragraph",
+        text: "Simple savings goals help students build confidence, discipline, and a long-term mindset.",
+      },
+      {
+        type: "heading",
+        text: "LaunchPad in action",
+      },
+      {
+        type: "paragraph",
+        text: "\"The greatest success wasn't what students remembered for the test. It was watching them begin to think differently about their future.\" — Summer School Program Director",
+      },
+      {
+        type: "heading",
+        text: "Experience LaunchPad Financial Literacy",
+      },
+      {
+        type: "paragraph",
+        text: "Watch a quick overview of how LaunchPad helps students build real-world money skills:",
+      },
+      {
+        type: "video",
+        youTubeId: "QE-vo-2V6Dg",
+        title: "LaunchPad Financial Literacy overview",
+        label: "Watch the LaunchPad overview",
+      },
+      {
+        type: "heading",
+        text: "Ready to bring LaunchPad to your organization?",
+      },
+      {
+        type: "paragraph",
+        text: "Discover how the LaunchPad Financial Literacy Series and The Digital Experience are helping schools, youth organizations, summer camps, and community partners prepare students with practical money management skills. Learn more at www.LaunchPadFinancialLiteracy.com.",
+      },
+    ],
+  },
+  {
+    slug: "why-your-first-paycheck-matters-more-than-you-think",
+    metaTitle: "Why Your First Paycheck Matters More Than You Think",
+    metaDescription:
+      "A first paycheck brings surprises — taxes, deductions, take-home pay. Learn why understanding your paycheck builds financial confidence and how LaunchPad helps students prepare.",
+    h1: "Why Your First Paycheck Matters More Than You Think",
+    excerpt:
+      "A first paycheck is exciting — until taxes and deductions surprise you. Here's why understanding your paycheck early builds lifelong financial confidence.",
+    author: "Edward Foxworth III, MBA, MAET",
+    authorProfile: EDWARD_FOXWORTH,
+    datePublished: "2026-08-02",
+    heroImage: "/images/why-your-first-paycheck-matters.webp",
+    heroImageAlt:
+      "A young professional reviews her first paycheck beside a laptop paycheck dashboard breaking down federal income tax, state tax and FICA, retirement and benefits, and net take-home pay.",
+    content: [
+      {
+        type: "paragraph",
+        text: "Receiving a first paycheck is exciting, but many students are surprised by taxes and deductions. Understanding a paycheck before entering the workforce builds confidence.",
+      },
+      {
+        type: "heading",
+        text: "Why it matters",
+      },
+      {
+        type: "paragraph",
+        text: "A paycheck represents more than income—it represents responsibility and an opportunity to build lifelong financial habits.",
+      },
+      {
+        type: "heading",
+        text: "The opportunity",
+      },
+      {
+        type: "paragraph",
+        text: "Parents and educators can use a first paycheck to teach saving, budgeting, and planning ahead.",
+      },
+      {
+        type: "heading",
+        text: "LaunchPad in action",
+      },
+      {
+        type: "paragraph",
+        text: "\"Our students really enjoyed the course content and videos. They left feeling more prepared for the financial decisions they'll soon be making.\" — Youth Program Director",
+      },
+      {
+        type: "heading",
+        text: "Experience LaunchPad Financial Literacy",
+      },
+      {
+        type: "paragraph",
+        text: "Watch a quick overview of how LaunchPad helps students build real-world money skills:",
+      },
+      {
+        type: "video",
+        youTubeId: "UN2i-BsFmXM",
+        title: "LaunchPad Financial Literacy overview",
+        label: "Watch the LaunchPad overview",
+      },
+      {
+        type: "heading",
+        text: "Ready to bring LaunchPad to your organization?",
+      },
+      {
+        type: "paragraph",
+        text: "Discover how the LaunchPad Financial Literacy Series and The Digital Experience are helping schools, youth organizations, summer camps, and community partners prepare students with practical money management skills. Learn more at www.LaunchPadFinancialLiteracy.com.",
+      },
+    ],
+  },
+  {
+    slug: "35-states-require-financial-literacy-is-your-student-ready",
+    metaTitle: "35 States Require Financial Literacy: Is Your Student Ready?",
+    metaDescription:
+      "35 states now require personal finance to graduate. Learn why financial literacy matters for students and how LaunchPad prepares them with real-world money skills.",
+    h1: "35 States Require Financial Literacy. Is Your Student Ready?",
+    excerpt:
+      "Financial literacy is no longer optional — 35 states now require personal finance to graduate. Here's why it matters and how to prepare students for the money decisions ahead.",
+    author: "Edward Foxworth III, MBA, MAET",
+    authorProfile: EDWARD_FOXWORTH,
+    datePublished: "2026-08-01",
+    heroImage: "/images/35-states-require-financial-literacy.webp",
+    heroImageAlt:
+      "A teacher points to a U.S. map highlighting the 35 states that require financial literacy, with budgeting, credit score, savings, and investing dashboards, as students follow along on laptops.",
+    content: [
+      {
+        type: "paragraph",
+        text: "Financial literacy is no longer considered an optional life skill. Today, 35 states—and the number continues to grow—require students to complete personal finance before graduating high school. Students don't suddenly become financially responsible on graduation day. They learn those habits over time, through education and practice.",
+      },
+      {
+        type: "heading",
+        text: "Why it matters",
+      },
+      {
+        type: "paragraph",
+        text: "Students are already making financial decisions through birthday money, gift cards, online shopping, and part-time jobs. Financial literacy helps them build the habits that shape tomorrow.",
+      },
+      {
+        type: "heading",
+        text: "The opportunity",
+      },
+      {
+        type: "paragraph",
+        text: "Schools, parents, and community organizations can prepare students through practical lessons in budgeting, saving, credit, banking, and goal setting.",
+      },
+      {
+        type: "heading",
+        text: "LaunchPad in action",
+      },
+      {
+        type: "paragraph",
+        text: "\"Students who normally didn't participate were asking questions about budgeting, saving, and credit. They were connecting what they learned in class to situations they were seeing at home.\" — Middle School Teacher",
+      },
+      {
+        type: "heading",
+        text: "Experience LaunchPad Financial Literacy",
+      },
+      {
+        type: "paragraph",
+        text: "Watch a quick overview of how LaunchPad helps students build real-world money skills:",
+      },
+      {
+        type: "video",
+        youTubeId: "5ev4zKRHSds",
+        title: "LaunchPad Financial Literacy overview",
+        label: "Watch the LaunchPad overview",
+      },
+      {
+        type: "heading",
+        text: "Ready to bring LaunchPad to your organization?",
+      },
+      {
+        type: "paragraph",
+        text: "Discover how the LaunchPad Financial Literacy Series and The Digital Experience are helping schools, youth organizations, summer camps, and community partners prepare students with practical money management skills. Learn more at www.LaunchPadFinancialLiteracy.com.",
+      },
+    ],
+  },
+  {
     slug: "how-schools-meet-state-financial-literacy-requirements",
     metaTitle: "How Schools Meet State Financial Literacy Requirements",
     metaDescription:
@@ -54,6 +293,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "With 35 states now requiring a personal finance course to graduate, schools need an engaging, standards-aligned curriculum. Here's how LaunchPad helps them deliver it.",
     author: "Edward Foxworth III, MBA, MAET",
+    authorProfile: EDWARD_FOXWORTH,
     datePublished: "2026-07-31",
     heroImage: "/images/image_01.webp",
     heroImageAlt:
@@ -158,9 +398,9 @@ export function getPostBySlug(slug: string | undefined): BlogPost | undefined {
 export function getReadingMinutes(post: BlogPost): number {
   const words = post.content.reduce(
     (total, block) =>
-      block.type === "image"
-        ? total
-        : total + block.text.trim().split(/\s+/).length,
+      block.type === "heading" || block.type === "paragraph"
+        ? total + block.text.trim().split(/\s+/).length
+        : total,
     0,
   );
   return Math.max(1, Math.round(words / 200));
@@ -186,6 +426,7 @@ export function getPostPath(post: BlogPost): string {
  */
 export function buildBlogPostingJsonLd(post: BlogPost): Record<string, unknown> {
   const url = canonicalUrl(getPostPath(post));
+  const profile = post.authorProfile;
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -195,7 +436,14 @@ export function buildBlogPostingJsonLd(post: BlogPost): Record<string, unknown> 
     image: `${SITE_URL}${post.heroImage}`,
     datePublished: post.datePublished,
     dateModified: post.datePublished,
-    author: { "@type": "Person", name: post.author },
+    author: {
+      "@type": "Person",
+      name: profile.name,
+      jobTitle: profile.title,
+      image: `${SITE_URL}${profile.photo}`,
+      description: profile.bio[0],
+      url: "https://launchpadfinancialliteracy.com",
+    },
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,

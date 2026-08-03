@@ -7,6 +7,7 @@ import {
   getPostPath,
   getReadingMinutes,
   formatPostDate,
+  EDWARD_FOXWORTH,
 } from "@/data/blog";
 import { MarketingHeader } from "@/components/marketing/MarketingHeader";
 import { MarketingFooter } from "@/components/marketing/MarketingFooter";
@@ -58,6 +59,21 @@ export default function BlogIndex() {
             Insights on financial literacy education, state personal finance requirements, and
             helping students build real-world money skills.
           </p>
+
+          <div className="mx-auto mt-6 inline-flex items-center gap-3 rounded-full border border-border bg-card px-4 py-2 text-left shadow-soft">
+            <img
+              src={EDWARD_FOXWORTH.photo}
+              alt={EDWARD_FOXWORTH.photoAlt}
+              width={800}
+              height={930}
+              className="h-10 w-10 rounded-full border border-border object-cover object-top"
+            />
+            <span className="text-sm text-muted-foreground">
+              Written by{" "}
+              <span className="font-semibold text-foreground">{EDWARD_FOXWORTH.name}</span>,{" "}
+              {EDWARD_FOXWORTH.credentials}
+            </span>
+          </div>
         </section>
 
         <section className="max-w-3xl mx-auto px-4 sm:px-6 py-8">

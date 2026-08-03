@@ -12,33 +12,61 @@ import {
 } from "@/data/blog";
 import { MarketingHeader } from "@/components/marketing/MarketingHeader";
 import { MarketingFooter } from "@/components/marketing/MarketingFooter";
+import { AuthorBio } from "@/components/marketing/AuthorBio";
+import { VideoEmbed } from "@/components/marketing/VideoEmbed";
 
 /** Marketing URL rendered as a link inside post copy. */
 const COMPANY_LINK_TOKEN = "www.LaunchPadFinancialLiteracy.com";
 const COMPANY_LINK_HREF = "https://launchpadfinancialliteracy.com";
 
+/** Shared link styling for inline links rendered inside post copy. */
+const INLINE_LINK_CLASS =
+  "font-medium text-primary underline underline-offset-2 hover:no-underline break-words";
+
 /**
- * Renders a paragraph, turning any inline reference to the company website into
- * a real link. Keeps post copy as plain data while still producing a clickable
- * CTA in the final paragraph.
+ * Matches inline links inside post copy: the bare company URL token or any
+ * absolute `http(s)` URL. Capturing group so `String.split` keeps the matches.
+ */
+const INLINE_LINK_PATTERN = /(https?:\/\/[^\s]+|www\.LaunchPadFinancialLiteracy\.com)/gi;
+
+/**
+ * Renders a paragraph, turning inline references to the company website and any
+ * absolute URLs into real links. Keeps post copy as plain data while still
+ * producing clickable CTAs and resource links.
  *
  * @param text - The paragraph text.
- * @returns The paragraph content with the company URL linkified.
+ * @returns The paragraph content with links rendered as anchors.
  */
 function renderParagraph(text: string) {
-  if (!text.includes(COMPANY_LINK_TOKEN)) return text;
-  const [before, after] = text.split(COMPANY_LINK_TOKEN);
+  const parts = text.split(INLINE_LINK_PATTERN);
+  if (parts.length === 1) return text;
+
   return (
     <Fragment>
-      {before}
-      <a
-        href={COMPANY_LINK_HREF}
-        className="font-medium text-primary underline underline-offset-2 hover:no-underline"
-        rel="noopener"
-      >
-        {COMPANY_LINK_TOKEN}
-      </a>
-      {after}
+      {parts.map((part, i) => {
+        if (!part) return null;
+        if (part.toLowerCase() === COMPANY_LINK_TOKEN.toLowerCase()) {
+          return (
+            <a key={i} href={COMPANY_LINK_HREF} className={INLINE_LINK_CLASS} rel="noopener">
+              {part}
+            </a>
+          );
+        }
+        if (/^https?:\/\//i.test(part)) {
+          return (
+            <a
+              key={i}
+              href={part}
+              className={INLINE_LINK_CLASS}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {part}
+            </a>
+          );
+        }
+        return <Fragment key={i}>{part}</Fragment>;
+      })}
     </Fragment>
   );
 }
@@ -53,6 +81,7 @@ function renderParagraph(text: string) {
  */
 export function BlogPostView({ post }: { post: BlogPost }) {
   const minutes = getReadingMinutes(post);
+  const author = post.authorProfile;
 
   return (
     <div className="min-h-screen bg-background font-sans">
@@ -126,6 +155,16 @@ export function BlogPostView({ post }: { post: BlogPost }) {
                   />
                 );
               }
+              if (block.type === "video") {
+                return (
+                  <VideoEmbed
+                    key={i}
+                    youTubeId={block.youTubeId}
+                    title={block.title}
+                    label={block.label}
+                  />
+                );
+              }
               return (
                 <p key={i} className="text-lg leading-relaxed text-foreground/90">
                   {renderParagraph(block.text)}
@@ -133,6 +172,21 @@ export function BlogPostView({ post }: { post: BlogPost }) {
               );
             })}
           </div>
+
+          {/* About the Author */}
+          <section
+            aria-label="About the author"
+            className="mt-12 rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-soft"
+          >
+            <AuthorBio author={author} variant="card" />
+            <Link
+              to="/author"
+              className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+            >
+              More about {author.name}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </section>
 
           {/* End-of-post CTA into the product */}
           <div className="mt-12 rounded-2xl border border-primary/20 bg-primary/5 p-8 text-center">

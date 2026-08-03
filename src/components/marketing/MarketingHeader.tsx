@@ -15,7 +15,16 @@ const NAV_LINKS = [
   { label: "Topics", href: "/#topics" },
   { label: "How it works", href: "/#how-it-works" },
   { label: "FAQ", href: "/#faq" },
-  { label: "Contact", href: "/#contact" },
+];
+
+/**
+ * Standalone routed pages linked in the nav (client-side navigation via
+ * `Link`), kept separate from the homepage-anchor {@link NAV_LINKS}.
+ */
+const PAGE_LINKS = [
+  { label: "Blog", to: "/blog" },
+  { label: "Author", to: "/author" },
+  { label: "Contact", to: "/contact" },
 ];
 
 /**
@@ -51,12 +60,15 @@ export function MarketingHeader() {
               {link.label}
             </a>
           ))}
-          <Link
-            to="/blog"
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Blog
-          </Link>
+          {PAGE_LINKS.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
@@ -95,13 +107,16 @@ export function MarketingHeader() {
               {link.label}
             </a>
           ))}
-          <Link
-            to="/blog"
-            className="block rounded-md px-3 py-2 text-sm font-medium text-foreground hover:bg-accent"
-            onClick={() => setMenuOpen(false)}
-          >
-            Blog
-          </Link>
+          {PAGE_LINKS.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className="block rounded-md px-3 py-2 text-sm font-medium text-foreground hover:bg-accent"
+              onClick={() => setMenuOpen(false)}
+            >
+              {link.label}
+            </Link>
+          ))}
           <div className="flex gap-3 pt-2">
             <Link to="/login" className="flex-1" onClick={() => setMenuOpen(false)}>
               <Button variant="outline" size="sm" className="w-full">

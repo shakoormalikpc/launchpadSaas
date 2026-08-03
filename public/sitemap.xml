@@ -1,23 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Sitemap for the LaunchPad application subdomain (app.launchpadfinancialliteracy.com).
-  Only public, indexable pages are listed: the product homepage, the blog index,
-  and each blog post. Auth pages, dashboards, private user content, and the
-  /demo preview (noindex) are intentionally excluded. The company marketing site
-  at the apex domain maintains its own separate sitemap.
+  Only public, indexable pages are listed: the product homepage, the author and
+  contact pages, the blog index, and each blog post. Auth pages, dashboards,
+  private user content, and the /demo preview (noindex) are intentionally
+  excluded. The company marketing site at the apex domain maintains its own
+  separate sitemap.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://app.launchpadfinancialliteracy.com/</loc>
-    <lastmod>2026-07-31</lastmod>
+    <lastmod>2026-08-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://app.launchpadfinancialliteracy.com/blog</loc>
-    <lastmod>2026-07-31</lastmod>
+    <lastmod>2026-08-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://app.launchpadfinancialliteracy.com/author</loc>
+    <lastmod>2026-08-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://app.launchpadfinancialliteracy.com/contact</loc>
+    <lastmod>2026-08-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://app.launchpadfinancialliteracy.com/blog/small-savings-can-lead-to-big-opportunities</loc>
+    <lastmod>2026-08-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://app.launchpadfinancialliteracy.com/blog/why-your-first-paycheck-matters-more-than-you-think</loc>
+    <lastmod>2026-08-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://app.launchpadfinancialliteracy.com/blog/35-states-require-financial-literacy-is-your-student-ready</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://app.launchpadfinancialliteracy.com/blog/how-schools-meet-state-financial-literacy-requirements</loc>

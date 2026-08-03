@@ -63,6 +63,11 @@ export function MarketingFooter() {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/author" className="text-muted-foreground hover:text-foreground">
+                    Author
+                  </Link>
+                </li>
+                <li>
                   <Link to="/demo" className="text-muted-foreground hover:text-foreground">
                     Demo
                   </Link>
@@ -109,9 +114,9 @@ export function MarketingFooter() {
                   </a>
                 </li>
                 <li>
-                  <a href="/#contact" className="text-muted-foreground hover:text-foreground">
-                    Contact form
-                  </a>
+                  <Link to="/contact" className="text-muted-foreground hover:text-foreground">
+                    Contact us
+                  </Link>
                 </li>
               </ul>
             </div>
