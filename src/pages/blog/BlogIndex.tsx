@@ -53,7 +53,7 @@ export default function BlogIndex() {
       <main>
         <section className="max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-6 text-center">
           <h1 className="text-4xl sm:text-5xl font-bold text-foreground font-display leading-tight">
-            The LaunchPad Blog
+            Financial Literacy
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
             Insights on financial literacy education, state personal finance requirements, and
