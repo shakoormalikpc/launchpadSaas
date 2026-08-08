@@ -28,6 +28,8 @@ const TeacherDashboard = lazy(() => import("./pages/teacher/TeacherDashboard"));
 const Demo = lazy(() => import("./pages/Demo"));
 const BlogIndex = lazy(() => import("./pages/blog/BlogIndex"));
 const BlogPost = lazy(() => import("./pages/blog/BlogPost"));
+const CmsBlogIndex = lazy(() => import("./pages/blog/CmsBlogIndex"));
+const CmsBlogPost = lazy(() => import("./pages/blog/CmsBlogPost"));
 const Author = lazy(() => import("./pages/Author"));
 const Contact = lazy(() => import("./pages/Contact"));
 
@@ -90,6 +92,10 @@ const App = () => (
               {/* Public, indexable marketing pages */}
               <Route path="/blog" element={<BlogIndex />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
+
+              {/* Sanity CMS-backed blog (content managed in the standalone Studio) */}
+              <Route path="/blog-cms" element={<CmsBlogIndex />} />
+              <Route path="/blog-cms/:slug" element={<CmsBlogPost />} />
               <Route path="/author" element={<Author />} />
               <Route path="/contact" element={<Contact />} />
               <Route
