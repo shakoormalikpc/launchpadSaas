@@ -9,10 +9,12 @@ import { QuickReplies } from "./QuickReplies";
 import { LessonSelector } from "./LessonSelector";
 import { ProgressDashboard } from "./ProgressDashboard";
 import { IntroVideoModal } from "./IntroVideoModal";
+import { LessonIntroVideo } from "./LessonIntroVideo";
 import { useLesson2Chatbot } from "@/hooks/useLesson2Chatbot";
 import { useGenericLesson } from "@/hooks/useGenericLesson";
 import { useProgressTracking, LessonProgress } from "@/hooks/useProgressTracking";
 import { getLessonData, isGenericLesson } from "@/data/lessonDataLoader";
+import { getLessonIntroVideo } from "@/data/lessonVideos";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -401,6 +403,7 @@ export const ChatContainer = () => {
   const lessonTitle = lessonMeta?.title || "Lesson";
   const lessonNumber = lessonMeta?.number || 1;
   const lessonDescription = lessonMeta?.description || "";
+  const introVideoSrc = getLessonIntroVideo(viewState);
 
   return (
     <div className="flex flex-col h-screen max-h-screen bg-background">
@@ -454,6 +457,10 @@ export const ChatContainer = () => {
             <p className="text-muted-foreground text-center max-w-sm lg:max-w-2xl lg:text-xl mb-6">
               {lessonDescription}
             </p>
+
+            {introVideoSrc && (
+              <LessonIntroVideo src={introVideoSrc} lessonTitle={lessonTitle} />
+            )}
 
             <Button
               onClick={lessonData.startLesson}
