@@ -2,10 +2,9 @@
 // to a self-hosted MP4 in `public/videos/`. When a lesson has an entry here,
 // its intro video is shown on the pre-lesson screen, in front of the lesson.
 //
-// NOTE: Only the first four lessons have videos so far. The clips were
-// delivered as "Video 1"–"Video 4" and mapped to lessons 1–4 in order. If a
-// clip is actually meant for a different lesson, change the key below — nothing
-// else needs to change.
+// NOTE: Lessons 1-4, 6, 8, 12 and 13 have videos so far. Each clip is matched to
+// its lesson by what the mentor says in it, so check the script before
+// remapping one.
 
 /** Public URL of a lesson's intro video, keyed by lesson id. */
 export const LESSON_INTRO_VIDEOS: Record<string, string> = {
@@ -13,6 +12,10 @@ export const LESSON_INTRO_VIDEOS: Record<string, string> = {
   "living-on-your-own": "/videos/lesson-2-living-on-your-own.mp4",
   "understanding-wants-needs": "/videos/lesson-3-understanding-wants-needs.mp4",
   "saving-investing": "/videos/lesson-4-saving-investing.mp4",
+  "cost-of-college": "/videos/lesson-6-cost-of-college.mp4",
+  "art-of-budgeting": "/videos/lesson-8-art-of-budgeting.mp4",
+  "credit-score": "/videos/lesson-12-credit-score.mp4",
+  "consumer-privacy": "/videos/lesson-13-consumer-privacy.mp4",
 };
 
 /**
